@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Clinique Cardiologue+</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #3498db;
+            --primary-dark: #2980b9;
+            --primary-deep: #1a6ea8;
+            --cream: #ffffff;
+            --green: #27ae60;
+            --red: #e74c3c;
+            --theme-font-p_font-family: "DM Sans", sans-serif;
+            --theme-font-h1_font-family: "Playfair Display", serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--theme-font-p_font-family);
+            background: linear-gradient(135deg, #0d2b3e 0%, #1a4a6e 50%, #2c6e8f 100%);
+            color: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 20% 20%, rgba(52,152,219,0.12) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+            animation: bgShift 12s ease-in-out infinite alternate;
+        }
+        @keyframes bgShift {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.02); opacity: 1; }
+        }
+        .grid-3d {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            perspective: 600px;
+            overflow: hidden;
+        }
+        .grid-3d::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: linear-gradient(rgba(52,152,219,0.06) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(52,152,219,0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: rotateX(60deg) translateZ(-100px);
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { transform: rotateX(60deg) translateZ(-100px) translateY(0); }
+            100% { transform: rotateX(60deg) translateZ(-100px) translateY(60px); }
+        }
+        .register-container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52,152,219,0.2);
+            border-radius: 32px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 550px;
+            position: relative;
+            z-index: 5;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo { text-align: center; margin-bottom: 1.5rem; }
+        .logo h1 {
+            font-family: var(--theme-font-h1_font-family);
+            font-size: 1.8rem;
+            color: var(--cream);
+        }
+        .logo span { color: var(--primary-blue); }
+        .register-title {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .register-title i { color: var(--primary-blue); margin-right: 10px; }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.85);
+            font-size: 0.85rem;
+        }
+        .form-group label i { color: var(--primary-blue); margin-right: 0.5rem; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(52,152,219,0.3);
+            border-radius: 16px;
+            color: var(--cream);
+            font-family: var(--theme-font-p_font-family);
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: rgba(52,152,219,0.12);
+            box-shadow: 0 0 15px rgba(52,152,219,0.2);
+        }
+        .form-group input.error-input {
+            border-color: var(--red);
+            background: rgba(231,76,60,0.1);
+        }
+        .validation-error {
+            color: var(--red);
+            font-size: 0.7rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+        .validation-error.show { display: block; }
+        .btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-deep));
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(52,152,219,0.4);
+        }
+        .error, .success {
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            display: none;
+        }
+        .error {
+            background: rgba(231,76,60,0.2);
+            color: var(--red);
+            border: 1px solid rgba(231,76,60,0.3);
+        }
+        .success {
+            background: rgba(39,174,96,0.2);
+            color: var(--green);
+            border: 1px solid rgba(39,174,96,0.3);
+        }
+        .error.show, .success.show { display: block; }
+        .links { text-align: center; margin-top: 1.5rem; }
+        .links a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+        .links a:hover { text-decoration: underline; }
+        .back-home { text-align: center; margin-top: 1rem; }
+        .back-home a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .back-home a:hover { color: var(--primary-blue); }
+        @media (max-width: 550px) { .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="grid-3d"></div>
+
+<div class="register-container">
+    <div class="logo">
+        <h1>Clinique<span>Cardio+</span></h1>
+    </div>
+    
+    <div class="register-title">
+        <i class="fas fa-user-plus"></i> Créer un compte
+    </div>
+    
+    <div id="errorMessage" class="error"></div>
+    <div id="successMessage" class="success"></div>
+    
+    <form id="registerForm">
+        <div class="form-grid">
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email *</label>
+                <input type="email" id="email" required placeholder="exemple@email.com">
+                <div id="emailError" class="validation-error">Email invalide</div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Prénom *</label>
+                <input type="text" id="first_name" required placeholder="Votre prénom">
+                <div id="firstNameError" class="validation-error">Prénom requis</div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Nom *</label>
+                <input type="text" id="last_name" required placeholder="Votre nom">
+                <div id="lastNameError" class="validation-error">Nom requis</div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Mot de passe *</label>
+                <input type="password" id="password" required>
+                <div id="passwordError" class="validation-error">Minimum 6 caractères</div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Confirmer *</label>
+                <input type="password" id="confirm_password" required>
+                <div id="confirmPasswordError" class="validation-error">Les mots de passe ne correspondent pas</div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-user-tag"></i> Type de compte *</label>
+                <select id="role" required>
+                    <option value="patient">👤 Patient</option>
+                    <option value="doctor">👨‍⚕️ Médecin</option>
+                    <option value="admin">👑 Administrateur</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn"><i class="fas fa-check-circle"></i> S'inscrire</button>
+    </form>
+    
+    <div class="links">
+        <a href="login.php"><i class="fas fa-sign-in-alt"></i> Déjà un compte? Se connecter</a>
+    </div>
+    
+    <div class="back-home">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('registerForm');
+    const errorDiv = document.getElementById('errorMessage');
+    const successDiv = document.getElementById('successMessage');
+
+    function showMessage(message, type, element) {
+        element.textContent = message;
+        element.classList.add('show');
+        setTimeout(() => element.classList.remove('show'), 4000);
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value.trim();
+        const first_name = document.getElementById('first_name').value.trim();
+        const last_name = document.getElementById('last_name').value.trim();
+        const password = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm_password').value;
+        const role = document.getElementById('role').value;
+        
+        // Validation
+        if (!email || !first_name || !last_name || !password) {
+            showMessage('Veuillez remplir tous les champs', errorDiv);
+            return;
+        }
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showMessage('Email invalide', errorDiv);
+            return;
+        }
+        
+        if (password.length < 6) {
+            showMessage('Le mot de passe doit contenir au moins 6 caractères', errorDiv);
+            return;
+        }
+        
+        if (password !== confirm) {
+            showMessage('Les mots de passe ne correspondent pas', errorDiv);
+            return;
+        }
+        
+        try {
+            const response = await fetch('register.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, first_name, last_name, password, role })
+            });
+            const result = await response.json();
+            
+            if (result.success) {
+                showMessage(result.message, successDiv);
+                setTimeout(() => window.location.href = 'login.php', 2000);
+            } else {
+                showMessage(result.message, errorDiv);
+            }
+        } catch(error) {
+            showMessage('Erreur de connexion au serveur', errorDiv);
+        }
+    });
+</script>
+</body>
+</html>
